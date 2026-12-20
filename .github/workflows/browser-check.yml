@@ -1,0 +1,21 @@
+name: Local release browser smoke test
+on:
+  push:
+    branches: [release-browser-check]
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          unzip -q release/FileManager-local.zip -d extracted
+          npm install --prefix smoke --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          CHROME_PATH="$(which google-chrome)" node smoke/check.mjs
