@@ -1,0 +1,45 @@
+# File Manager | QR-based physical file tracking
+
+Track a physical folder from a shelf to an employee and back. Each transfer records who handled the folder, when it moved and where it went.
+
+## Choose an edition
+
+| Edition | Storage | Use |
+| --- | --- | --- |
+| [Local demo](https://github.com/RushikeshKatari/FileManager/tree/local-edition) | Node.js and SQLite | Run on one computer with temporary demo accounts. |
+| [Hosted prototype](https://file-manager-katari1.vercel.app/) | React, TypeScript and Supabase | Explore the original web interface. |
+
+The local demo is recommended for walkthroughs. Its server verifies roles, expires sessions after 30 minutes and rejects conflicting writes. The hosted prototype uses a separate login and sync implementation. Use sample data only. The two editions do not share records.
+
+## Download the local demo with GitBeam
+
+[**Recover FileManager-local.zip with GitBeam**](https://rushikeshkatari.github.io/gitbeam/decoder/#url=https%3A%2F%2Fgithub.com%2FRushikeshKatari%2FFileManager%2Fblob%2Flocal-edition%2Fgitbeam%2Flocal-v1%2Ftransfer.json) · [Play the QR transfer](https://rushikeshkatari.github.io/gitbeam/player/#url=https%3A%2F%2Fgithub.com%2FRushikeshKatari%2FFileManager%2Fblob%2Flocal-edition%2Fgitbeam%2Flocal-v1%2Ftransfer.json) · [Transfer manifest](https://github.com/RushikeshKatari/FileManager/blob/local-edition/gitbeam/local-v1/transfer.json)
+
+Select **Load parts** in Decoder. Once GitBeam shows **SHA-256 matched**, select **Save file**. Compare the recovered archive with the digest below.
+
+For a two-device demo, open Player on a laptop and [Decoder](https://rushikeshkatari.github.io/gitbeam/decoder/) on a phone. Load the transfer before disconnecting. Start with a small grid and point the phone at the entire grid. Camera speed depends on focus and lighting.
+
+[Direct ZIP download](https://github.com/RushikeshKatari/FileManager/raw/refs/heads/local-edition/release/FileManager-local.zip) · [Part 1](https://github.com/RushikeshKatari/FileManager/blob/local-edition/gitbeam/local-v1/part-001.gif) · [Part 2](https://github.com/RushikeshKatari/FileManager/blob/local-edition/gitbeam/local-v1/part-002.gif)
+
+The two GIFs also work with **Open GIFs** in Decoder if the hosted manifest is unavailable. This public release contains no passwords or database. The ZIP is 184,663 bytes.
+
+SHA-256  `67ca1e08f74fdee83fd9167980d1bbad6d44eb11d5a724c24df91597f71ac9f7`
+
+[Powered by GitBeam by Rushikesh Katari](https://github.com/RushikeshKatari/gitbeam)
+
+## Run the downloaded ZIP
+
+1. Install Node.js 24 or newer on a computer. Extract the ZIP.
+2. Open a terminal in the extracted folder and run `node server.mjs`.
+3. Visit http://127.0.0.1:4173 and use a temporary account printed in the terminal. Restarting rotates credentials. The interface locks after 30 minutes. Ten failed login attempts trigger a one-minute cooldown on this local server.
+4. Sign in as ATT-001. Try the scan simulator with shelf SHELF-04-02 and the TAKE side of FILE-1024. Check the movement history. Use the admin account to reset sample data.
+
+## How it works
+
+React and TypeScript render the three portals. QR labels identify files and destinations. The local Node server authenticates users with temporary passwords, sets an HttpOnly session cookie and checks each operation against the signed-in role. A versioned SQLite update saves custody and movement history together. A stale write is rejected and the page reloads.
+
+This edition is a single-computer demo based on commit 3579f39. It uses synthetic records and three temporary logins. Additional staff records do not create login accounts. All signed-in roles can read the demo dataset. Changes appear optimistically. Refresh and sign in again to see changes from another tab. Use sample data only. Keep records.sqlite private. The hosted Supabase version is separate.
+
+## Development
+
+The default branch contains the hosted Vite client. For the downloadable app, follow the [local build, test and recovery instructions](https://github.com/RushikeshKatari/FileManager/tree/local-edition#develop). The ZIP contains the compiled interface and server. Keep the generated SQLite database private.
