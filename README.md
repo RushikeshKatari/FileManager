@@ -7,7 +7,7 @@ Track a physical folder from a shelf to an employee and back. Each transfer reco
 | Edition | Storage | Use |
 | --- | --- | --- |
 | [Local demo](https://github.com/RushikeshKatari/FileManager/tree/local-edition) | Node.js and SQLite | Run on one computer with temporary demo accounts. |
-| [Hosted prototype](https://file-manager-katari1.vercel.app/) | React, TypeScript and Supabase | Explore the original web interface. |
+| [Hosted prototype](https://file-manager-katari1.vercel.app/) | React, TypeScript and Supabase | Restricted preview. Vercel sign-in is required. |
 
 The local demo is recommended for walkthroughs. Its server verifies roles, expires sessions after 30 minutes and rejects conflicting writes. The hosted prototype uses a separate login and sync implementation. Use sample data only. The two editions do not share records.
 
@@ -39,6 +39,12 @@ SHA-256  `67ca1e08f74fdee83fd9167980d1bbad6d44eb11d5a724c24df91597f71ac9f7`
 React and TypeScript render the three portals. QR labels identify files and destinations. The local Node server authenticates users with temporary passwords, sets an HttpOnly session cookie and checks each operation against the signed-in role. A versioned SQLite update saves custody and movement history together. A stale write is rejected and the page reloads.
 
 This edition is a single-computer demo based on commit 3579f39. It uses synthetic records and three temporary logins. Additional staff records do not create login accounts. All signed-in roles can read the demo dataset. Changes appear optimistically. Refresh and sign in again to see changes from another tab. Use sample data only. Keep records.sqlite private. The hosted Supabase version is separate.
+
+## Verification
+
+The [Chrome smoke test](https://github.com/RushikeshKatari/FileManager/actions/runs/50661205285) extracts the release ZIP and checks sign-in, admin control visibility and sign-out for all three demo accounts.
+
+For a camera test, open Player on the laptop and Decoder on a phone. Start at 1 × 1 and allow camera access on the phone. Wait for the ZIP name, 184,663-byte size and matching checksum before saving. This checks camera focus and screen readability separately from importing the GIFs.
 
 ## Development
 
