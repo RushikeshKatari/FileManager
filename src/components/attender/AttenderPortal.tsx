@@ -312,7 +312,7 @@ export const AttenderPortal: React.FC<AttenderPortalProps> = ({
 
         <div className="flex items-center gap-1.5">
           <span className="text-[11px] text-slate-400">Switch:</span>
-          <select
+          <select disabled
             value={activeAttender.id}
             onChange={(e) => onChangeAttender && onChangeAttender(e.target.value)}
             className="bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-xs text-slate-700 font-semibold focus:outline-none cursor-pointer"

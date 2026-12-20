@@ -158,7 +158,7 @@ export const OfficerPortal: React.FC<OfficerPortalProps> = ({
           {/* Officer Selector (for testing multiple officer views) */}
           <div className="flex items-center gap-2">
             <span className="text-xs text-slate-500 font-medium">Switch Officer:</span>
-            <select
+            <select disabled
               value={activeOfficer.id}
               onChange={(e) => onChangeOfficer && onChangeOfficer(e.target.value)}
               className="bg-slate-50 border border-slate-300 rounded-xl px-3 py-1.5 text-xs text-slate-800 font-semibold focus:outline-none focus:border-indigo-500 cursor-pointer"

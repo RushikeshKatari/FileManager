@@ -1,0 +1,8 @@
+File Manager | Local demo
+Extract the complete ZIP to a writable folder. Install Node.js 24 or newer.
+Open a terminal inside the extracted folder and run
+  node server.mjs
+Open the printed address. Use one of the three temporary credentials printed in your terminal.
+Use sample records only. The app keeps records.sqlite in this folder. Do not share that database.
+Restarting rotates credentials. Refresh and sign in to see changes from another tab.
+Stop with Ctrl+C. This local edition is independent of the hosted Supabase app.

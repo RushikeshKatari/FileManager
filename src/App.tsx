@@ -6,33 +6,33 @@ import {
   LogOut,
 } from 'lucide-react';
 import { PortalType } from './types';
-import { storage } from './services/storage';
-import { AuthUser, loadSession, clearSession } from './services/auth';
+import { storage, flushChanges } from './services/storage';
+import { AuthUser, clearSession } from './services/auth';
 import { LoginPage } from './components/auth/LoginPage';
 import { AdminPortal } from './components/admin/AdminPortal';
 import { OfficerPortal } from './components/officer/OfficerPortal';
 import { AttenderPortal } from './components/attender/AttenderPortal';
 
 export default function App() {
-  const [user, setUser] = useState<AuthUser | null>(() => loadSession());
+  const [user, setUser] = useState<AuthUser | null>(null);
+  const activePortal = user?.role;
+  const currentOfficerId = user?.id ?? '';
+  const currentAttenderId = user?.id ?? '';
 
-  // Portal is strictly derived from the user's role — no switching allowed
-  const portalForRole = (u: AuthUser | null): PortalType => {
-    if (u?.role === 'OFFICER') return 'OFFICER';
-    if (u?.role === 'ATTENDER') return 'ATTENDER';
-    return 'ADMIN';
-  };
-
-  const [activePortal, setActivePortal] = useState<PortalType>(() =>
-    portalForRole(loadSession())
-  );
-
-  const [currentOfficerId, setCurrentOfficerId] = useState<string>(() =>
-    loadSession()?.role === 'OFFICER' ? (loadSession()?.id ?? 'OFF-001') : 'OFF-001'
-  );
-  const [currentAttenderId, setCurrentAttenderId] = useState<string>(() =>
-    loadSession()?.role === 'ATTENDER' ? (loadSession()?.id ?? 'ATT-001') : 'ATT-001'
-  );
+  useEffect(() => {
+    if (!user) return;
+    const lock = () => {
+      if (Date.now() >= user.until) window.location.reload();
+    };
+    const timer = window.setTimeout(lock, Math.max(0, user.until - Date.now()) + 10);
+    document.addEventListener('visibilitychange', lock);
+    window.addEventListener('pageshow', lock);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener('visibilitychange', lock);
+      window.removeEventListener('pageshow', lock);
+    };
+  }, [user]);
 
   const [versionKey, setVersionKey] = useState<number>(0);
 
@@ -43,15 +43,12 @@ export default function App() {
 
   const handleLogin = (loggedInUser: AuthUser) => {
     setUser(loggedInUser);
-    setActivePortal(portalForRole(loggedInUser));
-    if (loggedInUser.role === 'OFFICER') setCurrentOfficerId(loggedInUser.id);
-    if (loggedInUser.role === 'ATTENDER') setCurrentAttenderId(loggedInUser.id);
   };
 
-  const handleLogout = () => {
-    clearSession();
+  const handleLogout = async () => {
+    try { await flushChanges(); await clearSession() } catch { alert("Logout failed. Stop the local server to revoke sessions."); return }
     setUser(null);
-    setActivePortal('ADMIN');
+    window.location.reload();
   };
 
   const handleResetData = () => {
@@ -159,15 +156,15 @@ export default function App() {
         {activePortal === 'OFFICER' && (
           <OfficerPortal
             currentOfficerId={currentOfficerId}
-            onChangeOfficer={setCurrentOfficerId}
-            onNavigateToAttender={() => setActivePortal('ATTENDER')}
+
+
           />
         )}
 
         {activePortal === 'ATTENDER' && (
           <AttenderPortal
             currentAttenderId={currentAttenderId}
-            onChangeAttender={setCurrentAttenderId}
+
           />
         )}
       </main>
