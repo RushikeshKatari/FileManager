@@ -13,6 +13,14 @@ Track a physical folder from a shelf to an employee and back. Each transfer reco
 
 The local demo is recommended for walkthroughs. Its server verifies roles, expires sessions after 30 minutes and rejects conflicting writes. The hosted prototype uses a separate login and sync implementation. Use sample data only. The editions do not share records.
 
+## Interview walkthrough
+
+[Print both A4 sheets](https://rushikeshkatari.github.io/gitbeam/demo/Interview-QR.pdf) · [Open the browser demo](https://rushikeshkatari.github.io/gitbeam/filemanager/)
+
+In version 1.3 select **Scan login QR** and scan DEMO-ATTENDER, or choose the same role from the menu. Scan **Rack → TAKE → Desk → KEEP** one at a time. Sign out and choose DEMO-OFFICER to check FILE-1024. Switch back to DEMO-ATTENDER and scan **Desk → TAKE → Rack → KEEP**. DEMO-ADMIN shows movement history. Camera unavailable? Tap the matching sheet buttons in the attender portal.
+
+The three public role codes use a separate in-memory workspace. Stay in the same tab to switch roles. Reload or use **Restart demo** for a fresh run. The printed codes never authenticate against SQLite or open your saved workspace. Ordinary sign-ins and issued badges still use the regular workspace.
+
 ## Demo sign-in
 
 | Portal | User ID | Password |
@@ -47,11 +55,11 @@ On Android, select **Load parts**, wait for **SHA-256 matched**, then select **S
 
 [Direct APK download](https://github.com/RushikeshKatari/FileManager/raw/refs/heads/local-edition/release/FileManager.apk) · [Android source and build notes](https://github.com/RushikeshKatari/FileManager/tree/local-edition/android)
 
-**Version 1.2** · Android 9+ with an updated Android System WebView · 185,032 bytes · debug-signed demo for testing only.
+**Version 1.3** · Android 9+ with an updated Android System WebView · 185,032 bytes · debug-signed demo for testing only.
 
-SHA-256  `213998c3425a06a6c3f91fb4d1142051ea4f7d724a36969744f43469b9e232f5`
+SHA-256  `a337091866071d9becc220ac18157ea697fc2ad7226d6467bc944178a9469446`
 
-Install v1.2 over the previous APK to retain local records. Sign in with a demo account or a login QR.
+Install v1.3 over the previous APK to retain local records. Sign in with a demo account or a login QR.
 
 **Try it.** Choose ATT-001, scan or simulate SHELF-04-02 and the TAKE side of FILE-1024, then check the history. Camera access is optional. Use the desktop edition for printing and browser exports.
 
@@ -65,9 +73,9 @@ For a two-device demo, open Player on a laptop and [Decoder](https://rushikeshka
 
 [Direct ZIP download](https://github.com/RushikeshKatari/FileManager/raw/refs/heads/local-edition/release/FileManager-local.zip) · [Part 1](https://github.com/RushikeshKatari/FileManager/blob/local-edition/gitbeam/desktop-v1/part-001.gif) · [Part 2](https://github.com/RushikeshKatari/FileManager/blob/local-edition/gitbeam/desktop-v1/part-002.gif)
 
-The two GIFs also work with **Open GIFs** in Decoder if the hosted manifest is unavailable. This public release contains no private credentials or database. The ZIP is 183,382 bytes.
+The two GIFs also work with **Open GIFs** in Decoder if the hosted manifest is unavailable. This public release contains no private credentials or database. The ZIP is 185,123 bytes.
 
-SHA-256  `f3d5db5dabb415bebbd1884c613297fbd5102d18f757212a4bc7415161bad46a`
+SHA-256  `80420f1e75471f0b3c2c4c10f5eb3290de9f58cd842d2b6f7f0bf280e2f32d79`
 
 [Powered by GitBeam by Rushikesh Katari](https://github.com/RushikeshKatari/gitbeam)
 
@@ -88,7 +96,7 @@ This edition is a single-computer demo based on commit 3579f39. It uses syntheti
 
 The [Chrome smoke test](https://github.com/RushikeshKatari/FileManager/actions/runs/50661205285) extracts the release ZIP and checks sign-in, admin control visibility and sign-out for all three demo accounts.
 
-For a desktop ZIP camera test, open its Player on the laptop and Decoder on a phone. Start at 1 × 1 and allow camera access on the phone. Wait for the ZIP name, 183,382-byte size and matching checksum before saving. This checks camera focus and screen readability separately from importing the GIFs.
+For a desktop ZIP camera test, open its Player on the laptop and Decoder on a phone. Start at 1 × 1 and allow camera access on the phone. Wait for the ZIP name, 185,123-byte size and matching checksum before saving. This checks camera focus and screen readability separately from importing the GIFs.
 
 ## Development
 
