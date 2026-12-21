@@ -1,0 +1,11 @@
+{
+  "name":"FileManager • Folder tracking",
+  "short_name":"FileManager",
+  "display":"standalone",
+  "scope":"./",
+  "start_url":"./",
+  "id":"./",
+  "background_color":"#020617",
+  "theme_color":"#020617",
+  "icons":[{"src":"icon.png","sizes":"512x512","type":"image/png"}]
+}
