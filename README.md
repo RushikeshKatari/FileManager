@@ -6,11 +6,23 @@ Track a physical folder from a shelf to an employee and back. Each transfer reco
 
 | Edition | Storage | Use |
 | --- | --- | --- |
+| [iPhone web app](#filemanager-for-iphone) | Browser storage | Add to Home Screen using Safari. |
 | [Android demo](#download-filemanager-for-android) | On-device SQLite | Offline demo on one phone. |
 | [Local demo](https://github.com/RushikeshKatari/FileManager/tree/local-edition) | Node.js and SQLite | Run on one computer with temporary demo accounts. |
 | [Hosted prototype](https://file-manager-katari1.vercel.app/) | React, TypeScript and Supabase | Restricted preview. Vercel sign-in is required. |
 
 The local demo is recommended for walkthroughs. Its server verifies roles, expires sessions after 30 minutes and rejects conflicting writes. The hosted prototype uses a separate login and sync implementation. Use sample data only. The editions do not share records.
+
+## FileManager for iPhone
+
+[**Open on iPhone**](https://rushikeshkatari.github.io/gitbeam/filemanager/)
+
+1. Open the link in Safari on iOS 16.4 or newer with an internet connection.
+2. Tap **Share → Add to Home Screen**. If shown, turn on **Open as Web App**, then tap **Add**.
+3. Launch FileManager from its Home Screen icon while online. Wait for **Offline ready**. Set a demo passphrase of at least 12 characters and choose a role.
+4. Try ATT-001 with SHELF-04-02 and FILE-1024 in the simulator. Allow camera access only if you want to scan real labels.
+
+This is an installable web app. Skip the APK and Load parts on iPhone. Set up your workspace in the Home Screen app because Safari and the installed app can have separate storage. Demo records stay in browser storage on that device. Clearing site data, removing the app or storage eviction can erase them. All three demo roles share one passphrase. Use sample data only and a unique demo passphrase. The records are unencrypted and do not sync across devices.
 
 ## Download FileManager for Android
 
