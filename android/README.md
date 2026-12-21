@@ -4,6 +4,14 @@
 
 The app runs the React portals inside an Android WebView, with bundled assets and an app-private SQLite database. Android 9 or newer and an updated Android System WebView are required. No internet permission is requested. The QR camera is optional. Use sample records only.
 
+## Interview walkthrough
+
+[Print both A4 sheets](https://rushikeshkatari.github.io/gitbeam/demo/Interview-QR.pdf) · [Open the browser demo](https://rushikeshkatari.github.io/gitbeam/filemanager/)
+
+In version 1.3 select **Scan login QR** and scan DEMO-ATTENDER, or choose the same role from the menu. Scan **Rack → TAKE → Desk → KEEP** one at a time. Sign out and choose DEMO-OFFICER to check FILE-1024. Switch back to DEMO-ATTENDER and scan **Desk → TAKE → Rack → KEEP**. DEMO-ADMIN shows movement history. Camera unavailable? Tap the matching sheet buttons in the attender portal.
+
+The three public role codes use a separate in-memory workspace. Stay in the same tab to switch roles. Reload or use **Restart demo** for a fresh run. The printed codes never authenticate against SQLite or open your saved workspace. Ordinary sign-ins and issued badges still use the regular workspace.
+
 ## Demo sign-in
 
 | Portal | User ID | Password |
@@ -38,7 +46,7 @@ The script writes release/FileManager.apk and verifies its signature. A new buil
 From the repository root run
 
 ```sh
-node gitbeam/local-v1/verify.mjs gitbeam/local-v1 213998c3425a06a6c3f91fb4d1142051ea4f7d724a36969744f43469b9e232f5 recovered.apk
+node gitbeam/local-v1/verify.mjs gitbeam/local-v1 a337091866071d9becc220ac18157ea697fc2ad7226d6467bc944178a9469446 recovered.apk
 cmp release/FileManager.apk recovered.apk
 ```
 

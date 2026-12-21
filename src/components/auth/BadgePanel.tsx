@@ -40,7 +40,7 @@ export function BadgePanel(){
     </select>
    </div>
    {!current?<p>No records available.</p>:kind==='Login'?<>
-    <p className="text-sm">Creating a login QR replaces the previous one for this person. Desk and rack labels cannot sign anyone in.</p>
+    <p className="text-sm">Creating a login QR replaces the previous issued badge. Public DEMO codes always open sample records. Desk and rack labels cannot sign anyone in.</p>
     <div className="flex gap-2 flex-wrap">
      <button className="rounded-lg bg-indigo-700 text-white px-4 py-2" disabled={busy} onClick={()=>issue(false)}>Create login QR</button>
      <button className="rounded-lg border text-red-700 px-4 py-2" disabled={busy} onClick={()=>issue(true)}>Revoke login QR</button>

@@ -1,3 +1,5 @@
+import sheet from '../../services/interview.json'
+import {inInterview} from '../../services/interview'
 import React, { useState, useEffect, useRef } from 'react';
 import {
   Camera,
@@ -428,6 +430,14 @@ export const AttenderPortal: React.FC<AttenderPortalProps> = ({
               : '📷 Scan File (Keep/Take) with Camera'}
           </span>
         </button>
+
+        {inInterview()&&<div className="space-y-2">
+          <p className="text-sm">No camera? Select the matching sheet label.</p>
+          <div className="flex gap-2">
+            {(step1Target?['take','keep'] as const:['rack','desk'] as const).map(key=>
+              <button key={key} type="button" className="border rounded-lg flex-1 py-2 font-bold" onClick={()=>processScannedCode(sheet[key])}>{key.toUpperCase()}</button>)}
+          </div>
+        </div>}
 
         {/* Primary Action 2: Barcode Gun / Manual Input Box */}
         <form onSubmit={handleManualSubmit} className="space-y-1.5">

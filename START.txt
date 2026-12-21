@@ -6,3 +6,4 @@ Open the printed address. Use admin/admin, officer/officer or attender/attender.
 Use sample records only. The app keeps records.sqlite in this folder. Do not share that database.
 Admin > Manage QR codes issues or revokes login QRs. Default passwords are public. Refresh and sign in to see changes from another tab.
 Stop with Ctrl+C. This local edition is independent of the hosted Supabase app.
+Interview sheet: use Scan login QR or choose DEMO-ATTENDER. Rack, TAKE, Desk, KEEP. Reload to restart.

@@ -1,3 +1,4 @@
+import {interview,inInterview,selectWorkspace} from './interview'
 import {StorageService} from './engine'
 import {request} from './auth'
 const engine=new StorageService()
@@ -9,7 +10,7 @@ export function connect(session:any){
  version=session.version
  engine.hydrate(session.state)
 }
-export const storage=new Proxy(engine,{
+const regular=new Proxy(engine,{
  get(target,key:string){
  const method=Reflect.get(target,key)
  if(typeof method!=='function')return method
@@ -34,7 +35,10 @@ export const storage=new Proxy(engine,{
 })
 
 export async function changeBadge(id:string,revoke:boolean){
+ if(inInterview())return interview.changeBadge(id,revoke)
  await flushChanges()
  if(failed)throw Error('Reload and retry.')
  return request('badge',{id,revoke})
 }
+
+export const storage=selectWorkspace(regular)

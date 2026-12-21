@@ -26,7 +26,7 @@ export const QRScannerModal: React.FC<QRScannerModalProps> = ({
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [cameraError, setCameraError] = useState<string | null>(null);
   const [facingMode, setFacingMode] = useState<'environment' | 'user'>('environment');
-  const [isScanning, setIsScanning] = useState<boolean>(true);
+  const scanning = useRef(false);
   const [lastScanned, setLastScanned] = useState<string | null>(null);
   const [manualCode, setManualCode] = useState<string>('');
   const animationFrameId = useRef<number | null>(null);
@@ -44,15 +44,16 @@ export const QRScannerModal: React.FC<QRScannerModalProps> = ({
   }, []);
 
   const scanFrame = useCallback(() => {
-    if (!videoRef.current || !canvasRef.current || !isScanning) return;
+    if (!videoRef.current || !canvasRef.current || !scanning.current) return;
     const video = videoRef.current;
     const canvas = canvasRef.current;
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
 
     if (video.readyState === video.HAVE_ENOUGH_DATA && ctx) {
-      canvas.width = video.videoWidth;
-      canvas.height = video.videoHeight;
-      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+      // Only decode the centre of the preview when several labels share a sheet.
+      const side=Math.floor(Math.min(video.videoWidth,video.videoHeight)*0.8)
+      canvas.width=canvas.height=side
+      ctx.drawImage(video,(video.videoWidth-side)/2,(video.videoHeight-side)/2,side,side,0,0,side,side)
 
       const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
       const code = jsQR(imageData.data, imageData.width, imageData.height, {
@@ -61,7 +62,7 @@ export const QRScannerModal: React.FC<QRScannerModalProps> = ({
 
       if (code && code.data && code.data.trim()) {
         const result = code.data.trim();
-        setIsScanning(false);
+        scanning.current=false;
         setLastScanned(result);
         playScanSound('success');
         stopStream();
@@ -73,10 +74,10 @@ export const QRScannerModal: React.FC<QRScannerModalProps> = ({
       }
     }
 
-    if (isScanning) {
+    if (scanning.current) {
       animationFrameId.current = requestAnimationFrame(scanFrame);
     }
-  }, [isScanning, onScan, onClose, stopStream]);
+  }, [onScan, onClose, stopStream]);
 
   useEffect(() => {
     if (!isOpen) {
@@ -84,7 +85,9 @@ export const QRScannerModal: React.FC<QRScannerModalProps> = ({
       return;
     }
 
-    setIsScanning(true);
+    scanning.current=true;
+    let cancelled=false;
+    setManualCode('');
     setCameraError(null);
     setLastScanned(null);
 
@@ -103,11 +106,13 @@ export const QRScannerModal: React.FC<QRScannerModalProps> = ({
           audio: false,
         });
 
+        if(cancelled){stream.getTracks().forEach(t=>t.stop());return}
         streamRef.current = stream;
         if (videoRef.current) {
           videoRef.current.srcObject = stream;
           videoRef.current.setAttribute('playsinline', 'true'); // Required for iOS
           await videoRef.current.play();
+          if(cancelled)return;
           animationFrameId.current = requestAnimationFrame(scanFrame);
         }
       } catch (err: any) {
@@ -123,6 +128,8 @@ export const QRScannerModal: React.FC<QRScannerModalProps> = ({
     startCamera();
 
     return () => {
+      cancelled=true;
+      scanning.current=false;
       stopStream();
     };
   }, [isOpen, facingMode, scanFrame, stopStream]);

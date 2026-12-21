@@ -1,0 +1,11 @@
+{
+  "roles": {
+    "DEMO-ADMIN": "ADMIN",
+    "DEMO-OFFICER": "OFF-001",
+    "DEMO-ATTENDER": "ATT-001"
+  },
+  "rack": "LOC:SHELF:SHELF-04-02",
+  "desk": "OFFICER:OFF-001",
+  "take": "FILE:TAKE:FILE-1024",
+  "keep": "FILE:KEEP:FILE-1024"
+}

@@ -1,3 +1,4 @@
+import {interview,inInterview} from './services/interview'
 import { BadgePanel } from './components/auth/BadgePanel';
 import React, { useState, useEffect } from 'react';
 import {
@@ -40,13 +41,14 @@ export default function App() {
   useEffect(() => {
     const unsubscribe = storage.subscribe(() => setVersionKey((p) => p + 1));
     return unsubscribe;
-  }, []);
+  }, [user]);
 
   const handleLogin = (loggedInUser: AuthUser) => {
     setUser(loggedInUser);
   };
 
   const handleLogout = async () => {
+    if(inInterview()){interview.lock();setUser(null);return}
     try { await flushChanges(); await clearSession() } catch { alert("Logout failed. Stop the local server to revoke sessions."); return }
     setUser(null);
     window.location.reload();
@@ -76,7 +78,10 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-slate-100/90 text-slate-800 flex flex-col font-sans antialiased selection:bg-indigo-500 selection:text-white">
-      {/* ── Top Navigation Bar ── */}
+      {inInterview()&&<div className="bg-indigo-700 text-white text-center py-2 text-sm">
+        Interview only · {storage.getFileById('FILE-1024')?.status.replaceAll('_',' ')} · FILE-1024
+        <button className="underline ml-3" onClick={()=>{if(confirm('Restart the interview with fresh sample records?'))window.location.reload()}}>Restart demo</button>
+      </div>}
       <header className="sticky top-0 z-40 bg-slate-900 text-white border-b border-slate-800 shadow-md">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">

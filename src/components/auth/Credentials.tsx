@@ -1,3 +1,4 @@
+import sheet from '../../services/interview.json'
 import {useState} from 'react'
 import {QRScannerModal} from '../scanner/QRScannerModal'
 
@@ -28,8 +29,13 @@ export function Credentials({signIn}:{signIn:(input:Input)=>Promise<void>}){
    {error&&<p role="alert" className="text-red-700">{error}</p>}
    <button disabled={busy} className="bg-indigo-700 text-white rounded-lg w-full p-3">Sign in</button>
    <button disabled={busy} type="button" onClick={()=>setScan(true)} className="border border-indigo-700 text-indigo-700 rounded-lg w-full p-3">Scan login QR</button>
+   <p className="text-sm text-slate-600">Interview sheet? Scan a demo role above. Without a camera, choose the printed DEMO code below.</p>
+   <select aria-label="Interview demo role" className="border rounded-lg p-3 w-full" value="" disabled={busy} onChange={e=>submit({badge:e.target.value})}>
+    <option disabled value="">Choose an interview role</option>
+    {Object.keys(sheet.roles).map(code=><option key={code}>{code}</option>)}
+   </select>
   </form>
   {scan&&<QRScannerModal loginMode isOpen onClose={()=>setScan(false)} onScan={badge=>submit({badge})}
-   title="Scan login QR" expectedStepDescription="Use a login QR issued by the admin for this workspace."/>}
+   title="Scan login QR" expectedStepDescription="Scan a printed demo role or a login QR issued here."/>}
  </main>
 }
