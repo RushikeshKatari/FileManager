@@ -19,10 +19,10 @@ The local demo is recommended for walkthroughs. Its server verifies roles, expir
 
 1. Open the link in Safari on iOS 16.4 or newer with an internet connection.
 2. Tap **Share → Add to Home Screen**. If shown, turn on **Open as Web App**, then tap **Add**.
-3. Launch FileManager from its Home Screen icon while online. Wait for **Offline ready**. Set a demo passphrase of at least 12 characters and choose a role.
+3. Launch FileManager from its Home Screen icon while online. Wait for **Offline ready**. Tap **Admin**, **Officer** or **Attender**. If an older screen appears, close all FileManager windows and reopen online.
 4. Try ATT-001 with SHELF-04-02 and FILE-1024 in the simulator. Allow camera access only if you want to scan real labels.
 
-This is an installable web app. Skip the APK and Load parts on iPhone. Set up your workspace in the Home Screen app because Safari and the installed app can have separate storage. Demo records stay in browser storage on that device. Clearing site data, removing the app or storage eviction can erase them. All three demo roles share one passphrase. Use sample data only and a unique demo passphrase. The records are unencrypted and do not sync across devices.
+This is an installable web app. Skip the APK and Load parts on iPhone. Set up your workspace in the Home Screen app because Safari and the installed app can have separate storage. Demo records stay in browser storage on that device. Clearing site data, removing the app or storage eviction can erase them. Anyone with access to this workspace can open all three roles. Use sample data only. The records are unencrypted and do not sync across devices.
 
 ## Download FileManager for Android
 
@@ -32,11 +32,11 @@ On Android, select **Load parts**, wait for **SHA-256 matched**, then select **S
 
 [Direct APK download](https://github.com/RushikeshKatari/FileManager/raw/refs/heads/local-edition/release/FileManager.apk) · [Android source and build notes](https://github.com/RushikeshKatari/FileManager/tree/local-edition/android)
 
-**Version 1.0** · Android 9+ with an updated Android System WebView · 189,128 bytes · debug-signed demo for testing only.
+**Version 1.1** · Android 9+ with an updated Android System WebView · 189,128 bytes · debug-signed demo for testing only.
 
-SHA-256  `a394b271dd97a5e92a4b4bad29b343065e612a7ef969c6b08b7f00dcca6389e2`
+SHA-256  `dfaec040e8be8844625f42a7c696575cc3ad2642397f657345ac6627a030ef79`
 
-**First launch.** Set a device passphrase of at least 12 characters, confirm it and choose a demo role. This passphrase is for the installed app, separate from GitBeam. The three roles share it. Use synthetic records only. This standalone edition keeps its own SQLite database on the phone. It does not sync with the desktop server or hosted prototype. Clearing app data removes the records and passphrase.
+**First launch.** Tap **Admin**, **Officer** or **Attender** to open that role directly. Anyone using the app can access all three roles. Install v1.1 over the previous APK to keep existing records. Use synthetic records only. This standalone edition keeps its own SQLite database on the phone. It does not sync with the desktop server or hosted prototype. Clearing app data removes the records.
 
 **Try it.** Choose ATT-001, scan or simulate SHELF-04-02 and the TAKE side of FILE-1024, then check the history. Camera access is optional. Use the desktop edition for printing and browser exports.
 
