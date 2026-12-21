@@ -6,20 +6,37 @@ Track a physical folder from a shelf to an employee and back. Each transfer reco
 
 | Edition | Storage | Use |
 | --- | --- | --- |
+| [Android demo](#download-filemanager-for-android) | On-device SQLite | Offline demo on one phone. |
 | [Local demo](https://github.com/RushikeshKatari/FileManager/tree/local-edition) | Node.js and SQLite | Run on one computer with temporary demo accounts. |
 | [Hosted prototype](https://file-manager-katari1.vercel.app/) | React, TypeScript and Supabase | Restricted preview. Vercel sign-in is required. |
 
-The local demo is recommended for walkthroughs. Its server verifies roles, expires sessions after 30 minutes and rejects conflicting writes. The hosted prototype uses a separate login and sync implementation. Use sample data only. The two editions do not share records.
+The local demo is recommended for walkthroughs. Its server verifies roles, expires sessions after 30 minutes and rejects conflicting writes. The hosted prototype uses a separate login and sync implementation. Use sample data only. The editions do not share records.
 
-## Download the local demo with GitBeam
+## Download FileManager for Android
 
-[**Recover FileManager-local.zip with GitBeam**](https://rushikeshkatari.github.io/gitbeam/decoder/#url=https%3A%2F%2Fgithub.com%2FRushikeshKatari%2FFileManager%2Fblob%2Flocal-edition%2Fgitbeam%2Flocal-v1%2Ftransfer.json) · [Play the QR transfer](https://rushikeshkatari.github.io/gitbeam/player/#url=https%3A%2F%2Fgithub.com%2FRushikeshKatari%2FFileManager%2Fblob%2Flocal-edition%2Fgitbeam%2Flocal-v1%2Ftransfer.json) · [Transfer manifest](https://github.com/RushikeshKatari/FileManager/blob/local-edition/gitbeam/local-v1/transfer.json)
+[**Download app with GitBeam**](https://rushikeshkatari.github.io/gitbeam/decoder/#url=https%3A%2F%2Fgithub.com%2FRushikeshKatari%2FFileManager%2Fblob%2Flocal-edition%2Fgitbeam%2Flocal-v1%2Ftransfer.json) · [Play the QR transfer](https://rushikeshkatari.github.io/gitbeam/player/#url=https%3A%2F%2Fgithub.com%2FRushikeshKatari%2FFileManager%2Fblob%2Flocal-edition%2Fgitbeam%2Flocal-v1%2Ftransfer.json) · [Transfer manifest](https://github.com/RushikeshKatari/FileManager/blob/local-edition/gitbeam/local-v1/transfer.json)
+
+On Android, select **Load parts**, wait for **SHA-256 matched**, then select **Save file**. This transfer is public and unencrypted. It delivers **FileManager.apk** directly. No extraction or Node.js is required. If you see an older ZIP, reload the Decoder and reopen this link.
+
+[Direct APK download](https://github.com/RushikeshKatari/FileManager/raw/refs/heads/local-edition/release/FileManager.apk) · [Android source and build notes](https://github.com/RushikeshKatari/FileManager/tree/local-edition/android)
+
+**Version 1.0** · Android 9+ with an updated Android System WebView · 189,128 bytes · debug-signed demo for testing only.
+
+SHA-256  `a394b271dd97a5e92a4b4bad29b343065e612a7ef969c6b08b7f00dcca6389e2`
+
+**First launch.** Set a device passphrase of at least 12 characters, confirm it and choose a demo role. This passphrase is for the installed app, separate from GitBeam. The three roles share it. Use synthetic records only. This standalone edition keeps its own SQLite database on the phone. It does not sync with the desktop server or hosted prototype. Clearing app data removes the records and passphrase.
+
+**Try it.** Choose ATT-001, scan or simulate SHELF-04-02 and the TAKE side of FILE-1024, then check the history. Camera access is optional. Use the desktop edition for printing and browser exports.
+
+## Desktop ZIP via GitBeam
+
+[**Recover FileManager-local.zip with GitBeam**](https://rushikeshkatari.github.io/gitbeam/decoder/#url=https%3A%2F%2Fgithub.com%2FRushikeshKatari%2FFileManager%2Fblob%2Flocal-edition%2Fgitbeam%2Fdesktop-v1%2Ftransfer.json) · [Play the QR transfer](https://rushikeshkatari.github.io/gitbeam/player/#url=https%3A%2F%2Fgithub.com%2FRushikeshKatari%2FFileManager%2Fblob%2Flocal-edition%2Fgitbeam%2Fdesktop-v1%2Ftransfer.json) · [Transfer manifest](https://github.com/RushikeshKatari/FileManager/blob/local-edition/gitbeam/desktop-v1/transfer.json)
 
 Select **Load parts** in Decoder. Once GitBeam shows **SHA-256 matched**, select **Save file**. Compare the recovered archive with the digest below.
 
 For a two-device demo, open Player on a laptop and [Decoder](https://rushikeshkatari.github.io/gitbeam/decoder/) on a phone. Load the transfer before disconnecting. Start with a small grid and point the phone at the entire grid. Camera speed depends on focus and lighting.
 
-[Direct ZIP download](https://github.com/RushikeshKatari/FileManager/raw/refs/heads/local-edition/release/FileManager-local.zip) · [Part 1](https://github.com/RushikeshKatari/FileManager/blob/local-edition/gitbeam/local-v1/part-001.gif) · [Part 2](https://github.com/RushikeshKatari/FileManager/blob/local-edition/gitbeam/local-v1/part-002.gif)
+[Direct ZIP download](https://github.com/RushikeshKatari/FileManager/raw/refs/heads/local-edition/release/FileManager-local.zip) · [Part 1](https://github.com/RushikeshKatari/FileManager/blob/local-edition/gitbeam/desktop-v1/part-001.gif) · [Part 2](https://github.com/RushikeshKatari/FileManager/blob/local-edition/gitbeam/desktop-v1/part-002.gif)
 
 The two GIFs also work with **Open GIFs** in Decoder if the hosted manifest is unavailable. This public release contains no passwords or database. The ZIP is 184,663 bytes.
 
@@ -34,7 +51,7 @@ SHA-256  `67ca1e08f74fdee83fd9167980d1bbad6d44eb11d5a724c24df91597f71ac9f7`
 3. Visit http://127.0.0.1:4173 and use a temporary account printed in the terminal. Restarting rotates credentials. The interface locks after 30 minutes. Ten failed login attempts trigger a one-minute cooldown on this local server.
 4. Sign in as ATT-001. Try the scan simulator with shelf SHELF-04-02 and the TAKE side of FILE-1024. Check the movement history. Use the admin account to reset sample data.
 
-## How it works
+## How the desktop edition works
 
 React and TypeScript render the three portals. QR labels identify files and destinations. The local Node server authenticates users with temporary passwords, sets an HttpOnly session cookie and checks each operation against the signed-in role. A versioned SQLite update saves custody and movement history together. A stale write is rejected and the page reloads.
 
@@ -44,7 +61,7 @@ This edition is a single-computer demo based on commit 3579f39. It uses syntheti
 
 The [Chrome smoke test](https://github.com/RushikeshKatari/FileManager/actions/runs/50661205285) extracts the release ZIP and checks sign-in, admin control visibility and sign-out for all three demo accounts.
 
-For a camera test, open Player on the laptop and Decoder on a phone. Start at 1 × 1 and allow camera access on the phone. Wait for the ZIP name, 184,663-byte size and matching checksum before saving. This checks camera focus and screen readability separately from importing the GIFs.
+For a desktop ZIP camera test, open its Player on the laptop and Decoder on a phone. Start at 1 × 1 and allow camera access on the phone. Wait for the ZIP name, 184,663-byte size and matching checksum before saving. This checks camera focus and screen readability separately from importing the GIFs.
 
 ## Development
 
