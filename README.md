@@ -8,10 +8,25 @@ Track a physical folder from a shelf to an employee and back. Each transfer reco
 | --- | --- | --- |
 | [iPhone web app](#filemanager-for-iphone) | Browser storage | Add to Home Screen using Safari. |
 | [Android demo](#download-filemanager-for-android) | On-device SQLite | Offline demo on one phone. |
-| [Local demo](https://github.com/RushikeshKatari/FileManager/tree/local-edition) | Node.js and SQLite | Run on one computer with temporary demo accounts. |
+| [Local demo](https://github.com/RushikeshKatari/FileManager/tree/local-edition) | Node.js and SQLite | Run on one computer with demo accounts. |
 | [Hosted prototype](https://file-manager-katari1.vercel.app/) | React, TypeScript and Supabase | Restricted preview. Vercel sign-in is required. |
 
 The local demo is recommended for walkthroughs. Its server verifies roles, expires sessions after 30 minutes and rejects conflicting writes. The hosted prototype uses a separate login and sync implementation. Use sample data only. The editions do not share records.
+
+## Demo sign-in
+
+| Portal | User ID | Password |
+| --- | --- | --- |
+| Admin | admin | admin |
+| Officer | officer | officer |
+| Attender | attender | attender |
+
+These public defaults give anyone access to the demo, including Admin. Use sample data only. No GitBeam passphrase is required.
+
+1. Sign in as Admin and expand **Manage QR codes**. Choose **Login**, select yourself or a staff member and click **Create login QR**. Save the image or take a screenshot before leaving the panel.
+2. Sign out and select **Scan login QR**. Scan the saved badge from another screen or paper, or paste its copied code. A badge works only in the workspace that issued it. Separate devices do not sync.
+3. Choose **Revoke login QR** to disable future sign-ins with that badge. Creating a replacement also invalidates the old one. Active sessions last up to 30 minutes. Resetting the demo removes all badges.
+4. Only Admin has label creation controls. Choose **File** for KEEP and TAKE labels, **Officer desk** for a table or **Rack** for a shelf. Attenders scan the destination or source first and then the file. These labels cannot be used to sign in.
 
 ## FileManager for iPhone
 
@@ -19,8 +34,8 @@ The local demo is recommended for walkthroughs. Its server verifies roles, expir
 
 1. Open the link in Safari on iOS 16.4 or newer with an internet connection.
 2. Tap **Share → Add to Home Screen**. If shown, turn on **Open as Web App**, then tap **Add**.
-3. Launch FileManager from its Home Screen icon while online. Wait for **Offline ready**. Tap **Admin**, **Officer** or **Attender**. If an older screen appears, close all FileManager windows and reopen online.
-4. Try ATT-001 with SHELF-04-02 and FILE-1024 in the simulator. Allow camera access only if you want to scan real labels.
+3. Launch FileManager from its Home Screen icon while online. Wait for **Offline ready**. Sign in with the demo credentials or a login QR. If an older screen appears, close all FileManager windows and reopen online.
+4. Try ATT-001 with SHELF-04-02 and FILE-1024 using manual scan entry. Allow camera access only if you want to scan real labels.
 
 This is an installable web app. Skip the APK and Load parts on iPhone. Set up your workspace in the Home Screen app because Safari and the installed app can have separate storage. Demo records stay in browser storage on that device. Clearing site data, removing the app or storage eviction can erase them. Anyone with access to this workspace can open all three roles. Use sample data only. The records are unencrypted and do not sync across devices.
 
@@ -32,11 +47,11 @@ On Android, select **Load parts**, wait for **SHA-256 matched**, then select **S
 
 [Direct APK download](https://github.com/RushikeshKatari/FileManager/raw/refs/heads/local-edition/release/FileManager.apk) · [Android source and build notes](https://github.com/RushikeshKatari/FileManager/tree/local-edition/android)
 
-**Version 1.1** · Android 9+ with an updated Android System WebView · 189,128 bytes · debug-signed demo for testing only.
+**Version 1.2** · Android 9+ with an updated Android System WebView · 185,032 bytes · debug-signed demo for testing only.
 
-SHA-256  `dfaec040e8be8844625f42a7c696575cc3ad2642397f657345ac6627a030ef79`
+SHA-256  `213998c3425a06a6c3f91fb4d1142051ea4f7d724a36969744f43469b9e232f5`
 
-**First launch.** Tap **Admin**, **Officer** or **Attender** to open that role directly. Anyone using the app can access all three roles. Install v1.1 over the previous APK to keep existing records. Use synthetic records only. This standalone edition keeps its own SQLite database on the phone. It does not sync with the desktop server or hosted prototype. Clearing app data removes the records.
+Install v1.2 over the previous APK to retain local records. Sign in with a demo account or a login QR.
 
 **Try it.** Choose ATT-001, scan or simulate SHELF-04-02 and the TAKE side of FILE-1024, then check the history. Camera access is optional. Use the desktop edition for printing and browser exports.
 
@@ -50,9 +65,9 @@ For a two-device demo, open Player on a laptop and [Decoder](https://rushikeshka
 
 [Direct ZIP download](https://github.com/RushikeshKatari/FileManager/raw/refs/heads/local-edition/release/FileManager-local.zip) · [Part 1](https://github.com/RushikeshKatari/FileManager/blob/local-edition/gitbeam/desktop-v1/part-001.gif) · [Part 2](https://github.com/RushikeshKatari/FileManager/blob/local-edition/gitbeam/desktop-v1/part-002.gif)
 
-The two GIFs also work with **Open GIFs** in Decoder if the hosted manifest is unavailable. This public release contains no passwords or database. The ZIP is 184,663 bytes.
+The two GIFs also work with **Open GIFs** in Decoder if the hosted manifest is unavailable. This public release contains no private credentials or database. The ZIP is 183,382 bytes.
 
-SHA-256  `67ca1e08f74fdee83fd9167980d1bbad6d44eb11d5a724c24df91597f71ac9f7`
+SHA-256  `f3d5db5dabb415bebbd1884c613297fbd5102d18f757212a4bc7415161bad46a`
 
 [Powered by GitBeam by Rushikesh Katari](https://github.com/RushikeshKatari/gitbeam)
 
@@ -60,20 +75,20 @@ SHA-256  `67ca1e08f74fdee83fd9167980d1bbad6d44eb11d5a724c24df91597f71ac9f7`
 
 1. Install Node.js 24 or newer on a computer. Extract the ZIP.
 2. Open a terminal in the extracted folder and run `node server.mjs`.
-3. Visit http://127.0.0.1:4173 and use a temporary account printed in the terminal. Restarting rotates credentials. The interface locks after 30 minutes. Ten failed login attempts trigger a one-minute cooldown on this local server.
-4. Sign in as ATT-001. Try the scan simulator with shelf SHELF-04-02 and the TAKE side of FILE-1024. Check the movement history. Use the admin account to reset sample data.
+3. Visit http://127.0.0.1:4173 and use one of the demo accounts. The interface locks after 30 minutes. Ten failed login attempts trigger a one-minute cooldown on this local server.
+4. Sign in as ATT-001. Try manual scan entry with shelf SHELF-04-02 and the TAKE side of FILE-1024. Check the movement history. Use the admin account to reset sample data.
 
 ## How the desktop edition works
 
-React and TypeScript render the three portals. QR labels identify files and destinations. The local Node server authenticates users with temporary passwords, sets an HttpOnly session cookie and checks each operation against the signed-in role. A versioned SQLite update saves custody and movement history together. A stale write is rejected and the page reloads.
+React and TypeScript render the three portals. QR labels identify files and destinations. The local Node server authenticates users with demo passwords or issued login QRs, sets an HttpOnly session cookie and checks each operation against the signed-in role. A versioned SQLite update saves custody and movement history together. A stale write is rejected and the page reloads.
 
-This edition is a single-computer demo based on commit 3579f39. It uses synthetic records and three temporary logins. Additional staff records do not create login accounts. All signed-in roles can read the demo dataset. Changes appear optimistically. Refresh and sign in again to see changes from another tab. Use sample data only. Keep records.sqlite private. The hosted Supabase version is separate.
+This edition is a single-computer demo based on commit 3579f39. It uses synthetic records and three default logins. Admin can issue login QRs for additional staff. All signed-in roles can read the demo dataset. Changes appear optimistically. Refresh and sign in again to see changes from another tab. Use sample data only. Keep records.sqlite private. The hosted Supabase version is separate.
 
 ## Verification
 
 The [Chrome smoke test](https://github.com/RushikeshKatari/FileManager/actions/runs/50661205285) extracts the release ZIP and checks sign-in, admin control visibility and sign-out for all three demo accounts.
 
-For a desktop ZIP camera test, open its Player on the laptop and Decoder on a phone. Start at 1 × 1 and allow camera access on the phone. Wait for the ZIP name, 184,663-byte size and matching checksum before saving. This checks camera focus and screen readability separately from importing the GIFs.
+For a desktop ZIP camera test, open its Player on the laptop and Decoder on a phone. Start at 1 × 1 and allow camera access on the phone. Wait for the ZIP name, 183,382-byte size and matching checksum before saving. This checks camera focus and screen readability separately from importing the GIFs.
 
 ## Development
 
