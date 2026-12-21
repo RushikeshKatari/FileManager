@@ -1,17 +1,17 @@
 {
-  "name": "FileManager-local.zip",
-  "bytes": 184663,
-  "sha256": "67ca1e08f74fdee83fd9167980d1bbad6d44eb11d5a724c24df91597f71ac9f7",
+  "name": "FileManager.apk",
+  "bytes": 189128,
+  "sha256": "a394b271dd97a5e92a4b4bad29b343065e612a7ef969c6b08b7f00dcca6389e2",
   "parts": [
     {
       "file": "part-001.gif",
       "frames": 400,
-      "sha256": "f63d720a4e686646b05d836bd0763cb73bcadadfeeddaedfc35b24bd16b4ec45"
+      "sha256": "81bad1218ef515afc7894d7fdf88ab20bb435f74626142ba4bd831ccb39ca640"
     },
     {
       "file": "part-002.gif",
-      "frames": 372,
-      "sha256": "bd77ad507fedfe12784b05b4495ce6dc27e9235caa4ad8eaa7cec83724c538d1"
+      "frames": 391,
+      "sha256": "89081e9f5915f1860c12242bb27bbc33c138accdf4523a7ea7849154a01d4eaf"
     }
   ]
 }

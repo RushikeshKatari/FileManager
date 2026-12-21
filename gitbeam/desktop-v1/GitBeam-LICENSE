@@ -1,0 +1,27 @@
+GitBeam Developer License 1.0
+Copyright (c) 2026 Rushikesh Katari
+
+Permission is granted free of charge to use GitBeam for personal and
+commercial purposes, to copy and adapt the distributed library as needed to
+integrate it into your own applications, and to distribute the library to
+users as part of those applications, subject to these conditions.
+
+1. Include the credit "Powered by GitBeam by Rushikesh Katari" and
+   https://github.com/RushikeshKatari/gitbeam in your application's
+   documentation, credits, or About screen. Keep this license and the
+   applicable third-party notices with the distributed library.
+2. You may charge for your own applications. You may not sell, sublicense,
+   or redistribute GitBeam as a standalone library, tool or service, or
+   rebrand GitBeam as your own product. You may identify your own
+   application by its own name.
+3. These conditions apply to integrations and redistribution. They do not
+   require attribution on files transferred with GitBeam or prevent sharing
+   the GIFs you create. You remain responsible for rights to their contents.
+
+All other rights are reserved. Third-party components and previously
+MIT-licensed components remain under their own terms in THIRD_PARTY.txt.
+This license does not change rights already granted for those components.
+
+THE SOFTWARE IS PROVIDED AS IS, WITHOUT WARRANTY OF ANY KIND. TO THE
+EXTENT PERMITTED BY LAW THE COPYRIGHT HOLDER IS NOT LIABLE FOR DAMAGES
+ARISING FROM USE OF THE SOFTWARE.
