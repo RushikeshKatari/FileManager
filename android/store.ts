@@ -14,21 +14,15 @@ export const accounts = [
 let user: AuthUser | undefined
 const raw = OfficeDB.read()
 let record = raw ? JSON.parse(raw) : null
-export const setup = !record
-async function derive(password:string,salt:number[]) {
-  const key = await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveBits'])
-  const bits = await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt:new Uint8Array(salt)},key,256)
-  return Array.from(new Uint8Array(bits)).join('.')
-}
-export async function login(id:string, password:string) {
+export async function login(id:string) {
   const account=accounts.find(a=>a.id===id)
-  if(!account || password.length<12) throw Error('Use at least 12 characters.')
-  if (!record) {
-    const salt=Array.from(crypto.getRandomValues(new Uint8Array(16)))
-    const initial={salt,hash:await derive(password,salt),version:0,state:engine.snapshot()}
-    if(!OfficeDB.save(JSON.stringify(initial),-1)) throw Error('Setup failed. Reopen the app.')
-    record=initial
-  } else if (record.hash!==await derive(password,record.salt)) throw Error('Incorrect device passphrase.')
+  if(!account) throw Error('Unknown demo role.')
+  if (!record || 'hash' in record || 'salt' in record) {
+    const version=record?.version ?? -1
+    const next={version:version+1,state:record?.state ?? engine.snapshot()}
+    if(!OfficeDB.save(JSON.stringify(next),version)) throw Error('Cannot open records. Reopen the app.')
+    record=next
+  }
   engine.hydrate(record.state)
   user={...account,until:Date.now()+1800000}
   return user

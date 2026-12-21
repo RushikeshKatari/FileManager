@@ -1,31 +1,26 @@
 import {useState} from 'react'
-import {accounts,login,setup} from './store'
+import {accounts,login} from './store'
 import type {AuthUser} from './session'
 
 export function LoginPage({onLogin}:{onLogin:(user:AuthUser)=>void}){
   const [busy,setBusy]=useState(false)
   const [error,setError]=useState('')
+  async function open(id:string){
+    setBusy(true)
+    try { onLogin(await login(id)) }
+    catch(err){setError(String(err));setBusy(false)}
+  }
   return <main className="min-h-screen grid place-items-center bg-slate-950 p-5">
-    <form className="w-full max-w-md rounded-2xl bg-white p-6 space-y-5" onSubmit={async e=>{
-      e.preventDefault()
-      const fields=new FormData(e.currentTarget)
-      const password=String(fields.get('password'))
-      setBusy(true)
-      try{
-        if(setup && password!==fields.get('confirm')) throw Error('Passphrases do not match.')
-        onLogin(await login(String(fields.get('role')),password))
-      }catch(err){setError(String(err))}finally{setBusy(false)}
-    }}>
+    <section className="w-full max-w-md rounded-2xl bg-white p-6 space-y-5">
       <p className="text-indigo-700 font-bold text-xs tracking-widest">OFFLINE DEMO</p>
       <h1 className="text-3xl font-bold">FileManager</h1>
-      <p className="text-sm text-slate-600">{setup?'Create a device passphrase for all three demo roles. Keep it safe. There is no password reset.':'Enter this installation’s passphrase.'} Records stay on this phone.</p>
-      <label className="block">Demo role<select name="role" className="border rounded-lg p-3 block w-full" defaultValue="ATT-001">
-        {accounts.map(a=><option key={a.id} value={a.id}>{a.role} · {a.id}</option>)}
-      </select></label>
-      <label className="block">Device passphrase<input name="password" type="password" required minLength={12} placeholder="12 characters or more" className="border rounded-lg p-3 block w-full"/></label>
-      {setup&&<label className="block">Confirm passphrase<input type="password" name="confirm" required className="border rounded-lg p-3 block w-full"/></label>}
+      <p className="text-slate-600">Choose a role to open the workspace.</p>
+      {accounts.map(a=><button key={a.id} disabled={busy} onClick={()=>open(a.id)}
+        className="flex items-center justify-between bg-indigo-700 rounded-lg p-4 text-white font-bold w-full">
+        <span>{a.role[0]+a.role.slice(1).toLowerCase()}</span><span aria-hidden="true">→</span>
+      </button>)}
       {error&&<p role="alert" className="text-red-700">{error}</p>}
-      <button className="bg-indigo-700 rounded-lg p-3 text-white font-bold w-full" disabled={busy}>{busy?'Opening…':setup?'Set up and open':'Open workspace'}</button>
-    </form>
+      <p className="text-sm text-slate-600">Anyone using this device can open all three roles. Use sample records only.</p>
+    </section>
   </main>
 }
