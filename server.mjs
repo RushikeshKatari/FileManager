@@ -1,8 +1,8 @@
 import {createServer} from 'node:http'
 import {DatabaseSync} from 'node:sqlite'
-import {randomBytes} from 'node:crypto'
+import {randomBytes,createHash} from 'node:crypto'
 import {readFileSync} from 'node:fs'
-import {StorageService} from './src/services/engine.ts'
+import {StorageService,profile,demoId,demoAccounts} from './src/services/engine.ts'
 
 const db=new DatabaseSync('records.sqlite')
 db.exec('CREATE TABLE IF NOT EXISTS records(id INTEGER PRIMARY KEY, version INTEGER, data TEXT)')
@@ -12,11 +12,8 @@ const sessions=new Map()
 const sessionMs=30*60*1000
 const failures=[]
 const secret=()=>randomBytes(24).toString('base64url')
-const accounts=[
- {id:'ADMIN',name:'Administrator',role:'ADMIN'},
- {id:'OFF-001',name:'Officer Vikramaditya Roy',role:'OFFICER'},
- {id:'ATT-001',name:'Attender Ramesh Kumar',role:'ATTENDER'}
-].map(user=>({user,password:secret().slice(0,16)}))
+db.exec('CREATE TABLE IF NOT EXISTS badges(id TEXT PRIMARY KEY, digest TEXT UNIQUE)')
+const digest=value=>createHash('sha256').update(value).digest('hex')
 const adminOps=new Set(['resetToDefaults','addFile','addRoom','addCupboard','addShelf','addOfficer','addAttender','updateRoom','updateCupboard','updateShelf','deleteRoom','deleteShelf','deleteCupboard'])
 export function change(user,{op,args,version}){
  const row=read()
@@ -42,6 +39,18 @@ export function change(user,{op,args,version}){
  const state=engine.snapshot()
  for(const list of Object.values(state)){
   if(new Set(list.map(x=>x.id)).size!==list.length)return 422
+ }
+ if(op==='resetToDefaults'){
+  db.exec('BEGIN IMMEDIATE')
+  try{
+   if(!db.prepare('UPDATE records SET data=?,version=version+1 WHERE id=1 AND version=?').run(JSON.stringify(state),version).changes){
+    db.exec('ROLLBACK')
+    return 409
+   }
+   db.exec('DELETE FROM badges; COMMIT')
+   sessions.clear()
+   return 200
+  }catch(e){db.exec('ROLLBACK');throw e}
  }
  return db.prepare('UPDATE records SET data=?,version=version+1 WHERE id=1 AND version=?').run(JSON.stringify(state),version).changes?200:409
 }
@@ -77,22 +86,37 @@ const server=createServer(async(req,res)=>{
   if(req.url==='/api/login'){
    while(failures.length && failures[0]<=Date.now()-60000) failures.shift()
    if(failures.length>=10)return send(429)
-   const account=accounts.find(a=>a.user.id===input.id?.trim().toUpperCase()&&a.password===input.password)
-   if(!account){failures.push(Date.now());return send(401)}
-   const token=secret(),row=read()
+   const row=read(),state=JSON.parse(row.data)
+   const id=input.badge!==undefined
+     ? db.prepare('SELECT id FROM badges WHERE digest=?').get(digest(input.badge))?.id
+     : demoId(input)
+   const user=profile(state,id)
+   if(!user){failures.push(Date.now());return send(401)}
+   const token=secret()
    sessions.delete(key)
    const until=Date.now()+sessionMs
-   sessions.set(token,{user:account.user,until})
+   sessions.set(token,{user,until})
    setCookie(token,sessionMs/1000)
-   return send(200,{until,user:account.user,state:JSON.parse(row.data),version:row.version})
+   return send(200,{until,user,state,version:row.version})
   }
   const session=sessions.get(key)
   if(!session)return send(401)
+  if(req.url==='/api/badge'){
+   if(session.user.role!=='ADMIN')return send(403)
+   if(!profile(JSON.parse(read().data),input.id))return send(404)
+   if(input.revoke){
+    db.prepare('DELETE FROM badges WHERE id=?').run(input.id)
+    return send(200,{badge:''})
+   }
+   const badge='FMLOGIN:'+secret()
+   db.prepare('INSERT OR REPLACE INTO badges VALUES(?,?)').run(input.id,digest(badge))
+   return send(200,{badge})
+  }
   if(req.url==='/api/change')return send(change(session.user,input))
   return send(404)
  }catch{return send(400)}
 })
 server.listen(port,'127.0.0.1',()=>{
  console.log('Open http://'+host)
- for(const a of accounts)console.log(a.user.id,a.password)
+ for(const a of demoAccounts)console.log(a.id,a.role.toLowerCase())
 })

@@ -1,17 +1,17 @@
 {
   "name": "FileManager-local.zip",
-  "bytes": 184663,
-  "sha256": "67ca1e08f74fdee83fd9167980d1bbad6d44eb11d5a724c24df91597f71ac9f7",
+  "bytes": 183382,
+  "sha256": "f3d5db5dabb415bebbd1884c613297fbd5102d18f757212a4bc7415161bad46a",
   "parts": [
     {
       "file": "part-001.gif",
-      "frames": 400,
-      "sha256": "f63d720a4e686646b05d836bd0763cb73bcadadfeeddaedfc35b24bd16b4ec45"
+      "frames": 500,
+      "sha256": "f8b9ae99ca41ed1b381d80b0d5bc5e1c73c24203db4055bd37523137ab0d3a18"
     },
     {
       "file": "part-002.gif",
-      "frames": 372,
-      "sha256": "bd77ad507fedfe12784b05b4495ce6dc27e9235caa4ad8eaa7cec83724c538d1"
+      "frames": 266,
+      "sha256": "e09438b54e08be3b834199779f3ad8edd7f763c47a1544a8421438296ca6a6dd"
     }
   ]
 }

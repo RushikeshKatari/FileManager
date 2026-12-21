@@ -1,4 +1,4 @@
-import {StorageService} from '../src/services/engine'
+import {StorageService,profile,demoId} from '../src/services/engine'
 import type {AuthUser} from '../src/services/auth'
 
 declare const OfficeDB: {
@@ -6,17 +6,30 @@ declare const OfficeDB: {
   save(data:string, expected:number):boolean
 }
 const engine = new StorageService()
-export const accounts = [
-  {id:'ADMIN',name:'Administrator',role:'ADMIN'},
-  {id:'ATT-001',name:'Attender Ramesh Kumar',role:'ATTENDER'},
-  {id:'OFF-001',name:'Officer Vikramaditya Roy',role:'OFFICER'}
-] as const
 let user: AuthUser | undefined
-const raw = OfficeDB.read()
-let record = raw ? JSON.parse(raw) : null
-export async function login(id:string) {
-  const account=accounts.find(a=>a.id===id)
-  if(!account) throw Error('Unknown demo role.')
+let record: any
+async function digest(value:string){
+  const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value))
+  return Array.from(new Uint8Array(bytes)).join('.')
+}
+export async function changeBadge(id:string,revoke:boolean){
+  if(user?.role!=='ADMIN'||Date.now()>=user.until) throw Error('Administrator role required.')
+  if(!profile(record.state,id)) throw Error('Unknown account.')
+  const badge=revoke?'':'FMLOGIN:'+crypto.randomUUID()
+  const badges=(record.badges??[]).filter((b:{id:string})=>b.id!==id)
+  if(badge) badges.push({id,hash:await digest(badge)})
+  const next={...record,badges,version:record.version+1}
+  if(!OfficeDB.save(JSON.stringify(next),record.version)) throw Error('Reopen the app and retry.')
+  record=next
+  return {badge}
+}
+export async function login(input:{id?:string,password?:string,badge?:string}) {
+  const hash=input.badge!==undefined?await digest(input.badge):null
+  const raw=OfficeDB.read()
+  record=raw?JSON.parse(raw):null
+  const id=hash?record?.badges?.find((b:{hash:string})=>b.hash===hash)?.id:demoId(input)
+  const account=profile(record?.state??engine.snapshot(),id)
+  if(!account) throw Error('Invalid ID, password or login QR.')
   if (!record || 'hash' in record || 'salt' in record) {
     const version=record?.version ?? -1
     const next={version:version+1,state:record?.state ?? engine.snapshot()}
@@ -52,7 +65,7 @@ export const storage=new Proxy(engine,{
       try{
         const result=fn.apply(target,args)
         if(result?.success===false){target.hydrate(before);return result}
-        const next={...record,state:target.snapshot(),version:record.version+1}
+        const next={...record,badges:key==='resetToDefaults'?[]:record.badges,state:target.snapshot(),version:record.version+1}
         if(!OfficeDB.save(JSON.stringify(next),record.version)) throw Error('Save failed. Reopen the app.')
         record=next
         return result

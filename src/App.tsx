@@ -1,3 +1,4 @@
+import { BadgePanel } from './components/auth/BadgePanel';
 import React, { useState, useEffect } from 'react';
 import {
   Shield,
@@ -51,9 +52,11 @@ export default function App() {
     window.location.reload();
   };
 
-  const handleResetData = () => {
-    if (window.confirm('Reset system data to initial demonstration state? This will restore sample cupboards, shelves, files, and initial movement history.')) {
+  const handleResetData = async () => {
+    if (window.confirm('Reset system data to initial demonstration state? This will restore sample cupboards, shelves, files, and initial movement history. All login QRs will be revoked.')) {
       storage.resetToDefaults();
+      await flushChanges();
+      window.location.reload();
     }
   };
 
@@ -151,7 +154,7 @@ export default function App() {
 
       {/* ── Main Content ── */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-        {activePortal === 'ADMIN' && <AdminPortal />}
+        {activePortal === 'ADMIN' && <><BadgePanel /><AdminPortal /></>}
 
         {activePortal === 'OFFICER' && (
           <OfficerPortal

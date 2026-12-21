@@ -335,7 +335,7 @@ export const AdminPortal: React.FC = () => {
       designation: newOffDesig,
       email: `${newOffName.toLowerCase().replace(/\s+/g, '.')}@dept.gov.in`,
       deskNumber: newOffDesk,
-      canGenerateQRs: true,
+      canGenerateQRs: false,
     });
     setShowAddOfficerModal(false);
     setNewOffId('');
@@ -1341,7 +1341,7 @@ export const AdminPortal: React.FC = () => {
                   className="mt-2 w-full py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <Printer className="w-3.5 h-3.5" />
-                  Print Official ID Badge
+                  Print officer desk QR
                 </button>
               </div>
             ))}
@@ -1413,7 +1413,7 @@ export const AdminPortal: React.FC = () => {
                   className="mt-2 w-full py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <Printer className="w-3.5 h-3.5" />
-                  Print Attender Badge
+                  Print staff ID (no login)
                 </button>
               </div>
             ))}
@@ -1911,7 +1911,7 @@ export const AdminPortal: React.FC = () => {
                   type="submit"
                   className="px-4 py-2 bg-indigo-600 text-white font-bold rounded-lg cursor-pointer"
                 >
-                  Create & Print Badge
+                  Create & Print Desk QR
                 </button>
               </div>
             </form>
@@ -1974,7 +1974,7 @@ export const AdminPortal: React.FC = () => {
                   type="submit"
                   className="px-4 py-2 bg-emerald-600 text-white font-bold rounded-lg cursor-pointer"
                 >
-                  Create & Print Badge
+                  Create & Print Staff ID
                 </button>
               </div>
             </form>

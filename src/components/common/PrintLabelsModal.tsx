@@ -60,8 +60,8 @@ export const PrintLabelsModal: React.FC<PrintLabelsModalProps> = ({
               {type === 'ROOM_LABEL' && `Room Location QR Signboard: ${room?.name || 'Room'}`}
               {type === 'CUPBOARD_LABEL' && `Cupboard Barcode Label: ${cupboard?.code || 'Cupboard'}`}
               {type === 'SHELF_LABELS' && `Shelf Location Label: ${shelf?.code || 'Shelf'}`}
-              {type === 'OFFICER_BADGE' && `Officer Official ID Badge: ${officer?.id || 'Officer'}`}
-              {type === 'ATTENDER_BADGE' && `Attender Logistics Badge: ${attender?.id || 'Attender'}`}
+              {type === 'OFFICER_BADGE' && `Officer desk QR: ${officer?.id || 'Officer'}`}
+              {type === 'ATTENDER_BADGE' && `Attender ID (no login): ${attender?.id || 'Attender'}`}
             </h3>
           </div>
           <div className="flex items-center gap-2">
@@ -294,7 +294,7 @@ export const PrintLabelsModal: React.FC<PrintLabelsModalProps> = ({
             <div className="max-w-sm mx-auto bg-white rounded-2xl border-2 border-indigo-600 shadow-lg p-6 text-center">
               <div className="flex items-center justify-between border-b border-indigo-100 pb-3 mb-4">
                 <span className="text-xs font-extrabold text-indigo-700 tracking-wider uppercase">
-                  OFFICIAL OFFICER BADGE
+                  OFFICER DESK QR
                 </span>
                 <span className="font-mono text-xs font-bold text-slate-500">{officer.id}</span>
               </div>
@@ -320,7 +320,7 @@ export const PrintLabelsModal: React.FC<PrintLabelsModalProps> = ({
 
               <div className="text-[11px] text-slate-500 bg-slate-50 p-2.5 rounded-lg border border-slate-200">
                 <div>Desk: <span className="font-semibold text-slate-800">{officer.deskNumber}</span></div>
-                <div>Attenders scan this badge when delivering or collecting files.</div>
+                <div>Attenders scan this desk QR when delivering or collecting files.</div>
               </div>
             </div>
           )}

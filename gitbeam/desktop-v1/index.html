@@ -11,10 +11,10 @@ button:disabled{opacity:.6}small{max-width:95vw;overflow-wrap:anywhere}
 <main><strong id="label" role="status">Loading transfer…</strong>
 <img alt="Single QR GitBeam transfer" hidden>
 <div><button disabled>Pause</button> <a href="https://rushikeshkatari.github.io/gitbeam/decoder/" target="_blank" rel="noopener">Open decoder ↗</a></div>
-<button id="clear">Clear cached GIFs</button><small>SHA-256 67ca1e08f74fdee83fd9167980d1bbad6d44eb11d5a724c24df91597f71ac9f7</small><small>Powered by GitBeam by Rushikesh Katari</small></main>
+<button id="clear">Clear cached GIFs</button><small>SHA-256 f3d5db5dabb415bebbd1884c613297fbd5102d18f757212a4bc7415161bad46a</small><small>Powered by GitBeam by Rushikesh Katari</small></main>
 <script>
-const parts=[{"file":"part-001.gif","frames":400,"sha256":"f63d720a4e686646b05d836bd0763cb73bcadadfeeddaedfc35b24bd16b4ec45"},{"file":"part-002.gif","frames":372,"sha256":"bd77ad507fedfe12784b05b4495ce6dc27e9235caa4ad8eaa7cec83724c538d1"}], img=document.querySelector('img'),label=document.querySelector('strong'),button=document.querySelector('button')
-const key='gitbeam-player-67ca1e08f74fdee83fd9167980d1bbad6d44eb11d5a724c24df91597f71ac9f7-'+parts[0].sha256
+const parts=[{"file": "part-001.gif", "frames": 500, "sha256": "f8b9ae99ca41ed1b381d80b0d5bc5e1c73c24203db4055bd37523137ab0d3a18"}, {"file": "part-002.gif", "frames": 266, "sha256": "e09438b54e08be3b834199779f3ad8edd7f763c47a1544a8421438296ca6a6dd"}], img=document.querySelector('img'),label=document.querySelector('strong'),button=document.querySelector('button')
+const key='gitbeam-player-f3d5db5dabb415bebbd1884c613297fbd5102d18f757212a4bc7415161bad46a-'+parts[0].sha256
 let index=0,timer,paused=false,cache,url,cleared=false
 const position=()=>{try{return Number(localStorage.getItem(key))||0}catch{return 0}}
 const fail=()=>{if(!cleared)label.textContent='Could not load parts. Check HTTPS, storage space and the GIF files.'}

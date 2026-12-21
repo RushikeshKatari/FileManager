@@ -153,7 +153,7 @@ export const AttenderPortal: React.FC<AttenderPortalProps> = ({
             type: 'error',
             title: 'Officer Not Found',
             message: `Scanned badge "${officerCandidate}" does not match any registered officer.`,
-            subtext: 'Ensure the officer badge is registered in the Officer directory.',
+            subtext: 'Ensure the officer desk is registered in the Officer directory.',
           });
           return;
         }
@@ -182,7 +182,7 @@ export const AttenderPortal: React.FC<AttenderPortalProps> = ({
         type: 'error',
         title: 'Step 1 Rejected: Invalid QR',
         message: `Scanned code "${trimmed}" is not a recognized Shelf or Officer QR.`,
-        subtext: 'Step 1 strictly accepts only a Shelf Location QR or Officer Badge QR.',
+        subtext: 'Step 1 strictly accepts only a Shelf Location QR or Officer Desk QR.',
       });
       return;
     }
@@ -375,7 +375,7 @@ export const AttenderPortal: React.FC<AttenderPortalProps> = ({
               STEP 1: SCAN SHELF OR OFFICER QR
             </h3>
             <p className="text-xs text-slate-600 max-w-sm mx-auto">
-              Scan the physical <strong>Shelf Barcode</strong> or <strong>Officer Badge QR</strong>. (File scans will not be accepted until Step 1 is locked).
+              Scan the physical <strong>Shelf Barcode</strong> or <strong>Officer Desk QR</strong>. (File scans will not be accepted until Step 1 is locked).
             </p>
           </div>
         ) : (
@@ -604,7 +604,7 @@ export const AttenderPortal: React.FC<AttenderPortalProps> = ({
         title={!step1Target ? 'Step 1: Scan Shelf or Officer' : 'Step 2: Scan File (Keep/Take)'}
         subtitle={
           !step1Target
-            ? 'Point camera at physical Shelf Barcode or Officer Badge QR'
+            ? 'Point camera at physical Shelf Barcode or Officer Desk QR'
             : `Locked to ${step1Target.name}. Point camera at File FRONT (KEEP) or BACK (TAKE) QR.`
         }
       />

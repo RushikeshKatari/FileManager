@@ -17,14 +17,6 @@ import {
 } from 'lucide-react';
 import { storage } from '../../services/storage';
 import { PhysicalFile, Officer, Shelf, Cupboard } from '../../types';
-import { QRCodeView } from '../common/QRCodeView';
-import { PrintLabelsModal } from '../common/PrintLabelsModal';
-import {
-  encodeOfficerQR,
-  encodeFileKeepQR,
-  encodeFileTakeQR,
-  encodeLocationQR,
-} from '../../utils/qrUtils';
 
 interface OfficerPortalProps {
   currentOfficerId?: string;
@@ -48,27 +40,10 @@ export const OfficerPortal: React.FC<OfficerPortalProps> = ({
     return storage.subscribe(() => setTick((t) => t + 1));
   }, []);
 
-  const [activeTab, setActiveTab] = useState<'SEARCH' | 'MY_FILES' | 'MY_QR' | 'QR_GENERATOR'>('SEARCH');
+  const [activeTab, setActiveTab] = useState<'SEARCH' | 'MY_FILES'>('SEARCH');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedFileForInspection, setSelectedFileForInspection] = useState<PhysicalFile | null>(null);
 
-  // QR Generation permission check (from Officer model)
-  const canGenerate = activeOfficer?.canGenerateQRs ?? true;
-  const [genTarget, setGenTarget] = useState<'FILE_KEEP' | 'FILE_TAKE' | 'SHELF'>('FILE_KEEP');
-  const [genFileId, setGenFileId] = useState(files[0]?.id || 'FILE-1024');
-  const [genShelfId, setGenShelfId] = useState(shelves[0]?.id || 'SHELF-04-02');
-
-  // Print modal
-  const [printModal, setPrintModal] = useState<{
-    isOpen: boolean;
-    type: 'FILE_DOUBLE_QR' | 'SHELF_LABELS' | 'OFFICER_BADGE';
-    file?: PhysicalFile;
-    shelf?: Shelf;
-    officer?: Officer;
-  }>({
-    isOpen: false,
-    type: 'OFFICER_BADGE',
-  });
 
   // Action status message
   const [actionAlert, setActionAlert] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
@@ -198,29 +173,6 @@ export const OfficerPortal: React.FC<OfficerPortalProps> = ({
             My Desk Files ({myDeskFiles.length})
           </button>
 
-          <button
-            onClick={() => setActiveTab('MY_QR')}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap ${
-              activeTab === 'MY_QR'
-                ? 'bg-indigo-600 text-white shadow-xs'
-                : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-            }`}
-          >
-            <QrCode className="w-3.5 h-3.5" />
-            My Officer QR Code Badge
-          </button>
-
-          <button
-            onClick={() => setActiveTab('QR_GENERATOR')}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap ${
-              activeTab === 'QR_GENERATOR'
-                ? 'bg-indigo-600 text-white shadow-xs'
-                : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-            }`}
-          >
-            <Sparkles className="w-3.5 h-3.5" />
-            Officer QR Generator
-          </button>
         </div>
       </div>
 
@@ -416,19 +368,6 @@ export const OfficerPortal: React.FC<OfficerPortalProps> = ({
                                 Finish & Release
                               </button>
                             )}
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setPrintModal({
-                                  isOpen: true,
-                                  type: 'FILE_DOUBLE_QR',
-                                  file,
-                                })
-                              }
-                              className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold transition-colors cursor-pointer"
-                            >
-                              View QRs
-                            </button>
                           </div>
                         </div>
                       </div>
@@ -529,19 +468,6 @@ export const OfficerPortal: React.FC<OfficerPortalProps> = ({
                   </div>
 
                   <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setPrintModal({
-                          isOpen: true,
-                          type: 'FILE_DOUBLE_QR',
-                          file,
-                        })
-                      }
-                      className="text-xs font-semibold text-slate-600 hover:text-slate-900"
-                    >
-                      Inspect File QRs
-                    </button>
 
                     <button
                       type="button"
@@ -559,205 +485,6 @@ export const OfficerPortal: React.FC<OfficerPortalProps> = ({
           )}
         </div>
       )}
-
-      {/* 3. MY OFFICER QR CODE BADGE */}
-      {activeTab === 'MY_QR' && (
-        <div className="max-w-md mx-auto bg-white rounded-3xl border-2 border-indigo-600 shadow-xl p-6 text-center space-y-4">
-          <div className="inline-block text-xs font-extrabold text-indigo-700 uppercase tracking-widest bg-indigo-50 px-3 py-1 rounded-full border border-indigo-200">
-            OFFICER VERIFICATION BADGE
-          </div>
-
-          <h3 className="text-xl font-extrabold text-slate-900">{activeOfficer.name}</h3>
-          <div className="text-xs font-semibold text-indigo-600">{activeOfficer.designation}</div>
-          <div className="text-xs text-slate-500">{activeOfficer.department} • {activeOfficer.deskNumber}</div>
-
-          <div className="py-2 flex justify-center">
-            <QRCodeView
-              value={encodeOfficerQR(activeOfficer.id)}
-              size={190}
-              label={activeOfficer.id}
-              subLabel={encodeOfficerQR(activeOfficer.id)}
-              badge="Official Scanning QR"
-              badgeColor="indigo"
-              className="border-2 border-indigo-100 shadow-md"
-            />
-          </div>
-
-          <div className="p-3.5 bg-slate-50 rounded-2xl border border-slate-200 text-left text-xs text-slate-600 space-y-1.5">
-            <div className="font-bold text-slate-800 text-[11px] uppercase tracking-wide">
-              Physical Handover Protocol
-            </div>
-            <div>
-              <strong>1. Receiving a File:</strong> Attender scans your badge QR, then scans the file's <strong className="text-emerald-700">FRONT/KEEP QR</strong>.
-            </div>
-            <div>
-              <strong>2. Releasing a File:</strong> Attender scans your badge QR, then scans the file's <strong className="text-amber-700">BACK/TAKE QR</strong>.
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={() =>
-              setPrintModal({
-                isOpen: true,
-                type: 'OFFICER_BADGE',
-                officer: activeOfficer,
-              })
-            }
-            className="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition-all shadow-sm cursor-pointer"
-          >
-            Print Physical Officer Badge
-          </button>
-        </div>
-      )}
-
-      {/* 4. OFFICER QR GENERATOR (Permission-controlled by Admin) */}
-      {activeTab === 'QR_GENERATOR' && (
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-5">
-          <div>
-            <div className="flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-indigo-600" />
-              <h3 className="font-bold text-base text-slate-900">
-                Officer QR Barcode Generator
-              </h3>
-            </div>
-            <p className="text-xs text-slate-500 mt-1">
-              Authorized officers can quickly generate and print Cupboard/Shelf QRs or File Keep/Take stickers.
-            </p>
-          </div>
-
-          {!canGenerate ? (
-            <div className="p-4 bg-rose-50 border border-rose-200 rounded-xl text-rose-800 text-xs">
-              <strong>Permission Restricted:</strong> Your officer profile does not currently have QR generation privileges. Please contact the System Admin.
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
-              <div className="space-y-4">
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-2">
-                    Barcode Type to Generate:
-                  </label>
-                  <div className="grid grid-cols-3 gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setGenTarget('FILE_KEEP')}
-                      className={`p-2.5 rounded-xl text-xs font-bold text-center cursor-pointer transition-all border ${
-                        genTarget === 'FILE_KEEP'
-                          ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
-                          : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
-                      }`}
-                    >
-                      File KEEP (Front)
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setGenTarget('FILE_TAKE')}
-                      className={`p-2.5 rounded-xl text-xs font-bold text-center cursor-pointer transition-all border ${
-                        genTarget === 'FILE_TAKE'
-                          ? 'bg-amber-600 text-white border-amber-600 shadow-sm'
-                          : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
-                      }`}
-                    >
-                      File TAKE (Back)
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setGenTarget('SHELF')}
-                      className={`p-2.5 rounded-xl text-xs font-bold text-center cursor-pointer transition-all border ${
-                        genTarget === 'SHELF'
-                          ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
-                          : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
-                      }`}
-                    >
-                      Shelf QR
-                    </button>
-                  </div>
-                </div>
-
-                {genTarget.startsWith('FILE') ? (
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">
-                      Select Physical File:
-                    </label>
-                    <select
-                      value={genFileId}
-                      onChange={(e) => setGenFileId(e.target.value)}
-                      className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-800"
-                    >
-                      {files.map((f) => (
-                        <option key={f.id} value={f.id}>
-                          {f.id} - {f.name}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                ) : (
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">
-                      Select Shelf Location:
-                    </label>
-                    <select
-                      value={genShelfId}
-                      onChange={(e) => setGenShelfId(e.target.value)}
-                      className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-800"
-                    >
-                      {shelves.map((s) => (
-                        <option key={s.id} value={s.id}>
-                          {storage.getLocationBreadcrumb(s.id)}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                )}
-              </div>
-
-              {/* QR Preview Box */}
-              <div className="flex flex-col items-center justify-center p-4 bg-slate-50 rounded-2xl border border-slate-200">
-                {genTarget === 'FILE_KEEP' && (
-                  <QRCodeView
-                    value={encodeFileKeepQR(genFileId)}
-                    size={160}
-                    label={`FRONT / KEEP QR: ${genFileId}`}
-                    subLabel={encodeFileKeepQR(genFileId)}
-                    badge="FRONT STICKER"
-                    badgeColor="emerald"
-                  />
-                )}
-                {genTarget === 'FILE_TAKE' && (
-                  <QRCodeView
-                    value={encodeFileTakeQR(genFileId)}
-                    size={160}
-                    label={`BACK / TAKE QR: ${genFileId}`}
-                    subLabel={encodeFileTakeQR(genFileId)}
-                    badge="BACK STICKER"
-                    badgeColor="amber"
-                  />
-                )}
-                {genTarget === 'SHELF' && (
-                  <QRCodeView
-                    value={encodeLocationQR(genShelfId)}
-                    size={160}
-                    label={`LOCATION: ${genShelfId}`}
-                    subLabel={storage.getLocationBreadcrumb(genShelfId)}
-                    badge="SHELF BARCODE"
-                    badgeColor="blue"
-                  />
-                )}
-              </div>
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* Print Label Sheet Modal */}
-      <PrintLabelsModal
-        isOpen={printModal.isOpen}
-        onClose={() => setPrintModal((prev) => ({ ...prev, isOpen: false }))}
-        type={printModal.type}
-        file={printModal.file}
-        shelf={printModal.shelf}
-        officer={printModal.officer}
-      />
 
       {/* CUPBOARD / SHELF PLACEMENT CHECK MODAL */}
       {placementCheckFile && (

@@ -4,7 +4,22 @@
 
 The app runs the React portals inside an Android WebView, with bundled assets and an app-private SQLite database. Android 9 or newer and an updated Android System WebView are required. No internet permission is requested. The QR camera is optional. Use sample records only.
 
-Tap a role to open it directly. Everyone with access to the app can use all three roles. The SQLite file itself is unencrypted. The desktop server provides separate user authentication. Browser-only printing, file downloads and multi-device sync are outside the Android demo.
+## Demo sign-in
+
+| Portal | User ID | Password |
+| --- | --- | --- |
+| Admin | admin | admin |
+| Officer | officer | officer |
+| Attender | attender | attender |
+
+These public defaults give anyone access to the demo, including Admin. Use sample data only. No GitBeam passphrase is required.
+
+1. Sign in as Admin and expand **Manage QR codes**. Choose **Login**, select yourself or a staff member and click **Create login QR**. Save the image or take a screenshot before leaving the panel.
+2. Sign out and select **Scan login QR**. Scan the saved badge from another screen or paper, or paste its copied code. A badge works only in the workspace that issued it. Separate devices do not sync.
+3. Choose **Revoke login QR** to disable future sign-ins with that badge. Creating a replacement also invalidates the old one. Active sessions last up to 30 minutes. Resetting the demo removes all badges.
+4. Only Admin has label creation controls. Choose **File** for KEEP and TAKE labels, **Officer desk** for a table or **Rack** for a shelf. Attenders scan the destination or source first and then the file. These labels cannot be used to sign in.
+
+The SQLite file itself is unencrypted. The desktop server provides separate user authentication. Browser-only printing, file downloads and multi-device sync are outside the Android demo.
 
 ## Build from local-edition
 
@@ -23,8 +38,8 @@ The script writes release/FileManager.apk and verifies its signature. A new buil
 From the repository root run
 
 ```sh
-node gitbeam/local-v1/verify.mjs gitbeam/local-v1 dfaec040e8be8844625f42a7c696575cc3ad2642397f657345ac6627a030ef79 recovered.apk
+node gitbeam/local-v1/verify.mjs gitbeam/local-v1 213998c3425a06a6c3f91fb4d1142051ea4f7d724a36969744f43469b9e232f5 recovered.apk
 cmp release/FileManager.apk recovered.apk
 ```
 
-The verifier requires a new output path. This demo opens directly to role selection.
+The verifier requires a new output path.

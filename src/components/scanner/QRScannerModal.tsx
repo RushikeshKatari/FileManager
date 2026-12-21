@@ -10,6 +10,7 @@ interface QRScannerModalProps {
   title?: string;
   expectedStepDescription?: string;
   subtitle?: string;
+  loginMode?: boolean;
 }
 
 export const QRScannerModal: React.FC<QRScannerModalProps> = ({
@@ -19,6 +20,7 @@ export const QRScannerModal: React.FC<QRScannerModalProps> = ({
   title = 'Scan QR Code',
   expectedStepDescription = 'Point camera at the physical QR code label',
   subtitle,
+  loginMode=false,
 }) => {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -174,7 +176,7 @@ export const QRScannerModal: React.FC<QRScannerModalProps> = ({
               <div className="text-sm font-semibold text-slate-200 mb-1">Camera Stream Inactive</div>
               <div className="text-xs text-slate-400 mb-4">{cameraError}</div>
               <div className="text-xs text-indigo-400 font-medium">
-                Use the manual code entry box below to submit any Shelf, Officer, or File QR code.
+                {loginMode?'Paste the login code below.':'Enter a shelf, officer desk or file code below.'}
               </div>
             </div>
           ) : (
@@ -216,7 +218,7 @@ export const QRScannerModal: React.FC<QRScannerModalProps> = ({
             <div className="absolute inset-0 bg-emerald-950/80 flex flex-col items-center justify-center p-4 animate-in zoom-in-95">
               <CheckCircle2 className="w-12 h-12 text-emerald-400 mb-2 animate-bounce" />
               <div className="text-sm font-bold text-white">QR Code Detected!</div>
-              <div className="text-xs font-mono text-emerald-200 mt-1">{lastScanned}</div>
+              <div className="text-xs font-mono text-emerald-200 mt-1">{loginMode?'Login QR':lastScanned}</div>
             </div>
           )}
         </div>
@@ -225,10 +227,10 @@ export const QRScannerModal: React.FC<QRScannerModalProps> = ({
         <div className="p-4 bg-slate-900 border-t border-slate-800 space-y-3">
           <form onSubmit={handleManualSubmit} className="flex gap-2">
             <input
-              type="text"
+              type={loginMode?'password':'text'} autoCapitalize="none"
               value={manualCode}
               onChange={(e) => setManualCode(e.target.value)}
-              placeholder="e.g. SHELF-04-02 or FILE:KEEP:FILE-1024 or OFF-001"
+              placeholder={loginMode?'Paste login code':'Shelf, desk or file code'}
               className="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-xs font-mono text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-indigo-500"
             />
             <button

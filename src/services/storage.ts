@@ -32,3 +32,9 @@ export const storage=new Proxy(engine,{
  }
  }
 })
+
+export async function changeBadge(id:string,revoke:boolean){
+ await flushChanges()
+ if(failed)throw Error('Reload and retry.')
+ return request('badge',{id,revoke})
+}

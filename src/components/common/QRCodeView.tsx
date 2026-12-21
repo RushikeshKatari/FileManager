@@ -70,11 +70,12 @@ export const QRCodeView: React.FC<QRCodeViewProps> = ({
     const printWindow = window.open('', '_blank');
     if (!printWindow) return;
 
+    const escapeText=(text:string)=>text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
     printWindow.document.write(`
       <!DOCTYPE html>
       <html>
         <head>
-          <title>Print QR Label - ${label || value}</title>
+          <title>Print QR Label - ${escapeText(label || value)}</title>
           <style>
             @page { size: auto; margin: 10mm; }
             body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; background: #fff; }
@@ -88,21 +89,16 @@ export const QRCodeView: React.FC<QRCodeViewProps> = ({
         </head>
         <body>
           <div class="card">
-            ${badge ? `<div class="badge">${badge}</div>` : ''}
+            ${badge ? `<div class="badge">${escapeText(badge)}</div>` : ''}
             <img class="qr-img" src="${dataUrl}" alt="QR Code" />
-            <div class="label">${label || ''}</div>
-            <div class="sub">${subLabel || value}</div>
+            <div class="label">${escapeText(label || '')}</div>
+            <div class="sub">${escapeText(subLabel || value)}</div>
             <div class="hint">Physical File Tracking System • QR Token</div>
           </div>
-          <script>
-            window.onload = function() {
-              window.print();
-              setTimeout(function() { window.close(); }, 500);
-            };
-          </script>
         </body>
       </html>
     `);
+    printWindow.addEventListener('load',()=>printWindow.print(),{once:true})
     printWindow.document.close();
   };
 

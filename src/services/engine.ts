@@ -50,10 +50,10 @@ const INITIAL_SHELVES: Shelf[] = [
 ];
 
 const INITIAL_OFFICERS: Officer[] = [
-  { id: 'OFF-001', name: 'Officer Vikramaditya Roy', department: 'Accounts & Budget', designation: 'Senior Accounts Officer', email: 'v.roy@dept.gov.in', deskNumber: 'Desk 301, 3rd Floor', canGenerateQRs: true },
-  { id: 'OFF-002', name: 'Officer Sarah Jenkins', department: 'Personnel & HR', designation: 'Establishment Officer', email: 'sarah.j@dept.gov.in', deskNumber: 'Desk 204, 2nd Floor', canGenerateQRs: true },
+  { id: 'OFF-001', name: 'Officer Vikramaditya Roy', department: 'Accounts & Budget', designation: 'Senior Accounts Officer', email: 'v.roy@dept.gov.in', deskNumber: 'Desk 301, 3rd Floor', canGenerateQRs: false },
+  { id: 'OFF-002', name: 'Officer Sarah Jenkins', department: 'Personnel & HR', designation: 'Establishment Officer', email: 'sarah.j@dept.gov.in', deskNumber: 'Desk 204, 2nd Floor', canGenerateQRs: false },
   { id: 'OFF-007', name: 'Officer Ananya Sen', department: 'Legal Affairs', designation: 'Legal Consultant', email: 'ananya.sen@dept.gov.in', deskNumber: 'Chamber 109, 1st Floor', canGenerateQRs: false },
-  { id: 'OFF-004', name: 'Officer Rajesh Sharma', department: 'Revenue & Audit', designation: 'Chief Audit Officer', email: 'rajesh.sharma@dept.gov.in', deskNumber: 'Desk 308, 3rd Floor', canGenerateQRs: true },
+  { id: 'OFF-004', name: 'Officer Rajesh Sharma', department: 'Revenue & Audit', designation: 'Chief Audit Officer', email: 'rajesh.sharma@dept.gov.in', deskNumber: 'Desk 308, 3rd Floor', canGenerateQRs: false },
   { id: 'OFF-005', name: 'Officer Priya Nair', department: 'Procurement & Logistics', designation: 'Procurement Head', email: 'priya.nair@dept.gov.in', deskNumber: 'Desk 115, 1st Floor', canGenerateQRs: false },
 ];
 
@@ -637,7 +637,12 @@ export class StorageService {
   }
 
   public addOfficer(officer: Omit<Officer, 'id'> & { id?: string }): Officer {
-    const id = officer.id || `OFF-${String(this.officers.length + 1).padStart(3, '0')}`;
+    let number=this.officers.length+1
+    let id=officer.id?.trim().toUpperCase()
+    if (!id) {
+      do { id='OFF-'+String(number++).padStart(3,'0') } while(profile(this.snapshot(),id))
+    }
+    if(profile(this.snapshot(),id)) throw Error('This ID is already in use.')
     const newOfficer: Officer = { ...officer, id };
     this.officers.push(newOfficer);
 
@@ -646,7 +651,12 @@ export class StorageService {
   }
 
   public addAttender(attender: Omit<Attender, 'id'> & { id?: string }): Attender {
-    const id = attender.id || `ATT-${String(this.attenders.length + 1).padStart(3, '0')}`;
+    let number=this.attenders.length+1
+    let id=attender.id?.trim().toUpperCase()
+    if (!id) {
+      do { id='ATT-'+String(number++).padStart(3,'0') } while(profile(this.snapshot(),id))
+    }
+    if(profile(this.snapshot(),id)) throw Error('This ID is already in use.')
     const newAttender: Attender = { ...attender, id };
     this.attenders.push(newAttender);
 
@@ -1131,3 +1141,23 @@ export class StorageService {
   }
 }
 
+
+export const demoAccounts = [
+  {id:'ADMIN', role:'ADMIN'},
+  {id:'OFF-001', role:'OFFICER'},
+  {id:'ATT-001', role:'ATTENDER'}
+] as const
+
+export function demoId(input:{id?:string,password?:string}) {
+  const id = input.id?.trim().toUpperCase()
+  return demoAccounts.find(a => (id===a.id || id===a.role) && input.password===a.role.toLowerCase())?.id
+}
+
+export function profile(state:ReturnType<StorageService['snapshot']>, id?:string) {
+  if (!id) return
+  if (id==='ADMIN') return {id,name:'Administrator',role:'ADMIN'} as const
+  const officer=state.officers.find(o=>o.id===id)
+  if (officer) return {id,name:officer.name,role:'OFFICER',department:officer.department} as const
+  const attender=state.attenders.find(a=>a.id===id)
+  if (attender) return {id,name:attender.name,role:'ATTENDER',shift:attender.shift} as const
+}
